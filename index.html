@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>زيت أزير — زيت إكليل الجبل الطبيعي 100% | التعاونية الغابوية النسوية أند 2</title>
+  <meta name="description" content="Coopérative Forestière Féminine AND2 — 100% pure Moroccan Rosemary Essential Oil (Rosmarinus officinalis) harvested and distilled in Ksar Aned, C.R Zaouiat Sidi Hamza. ONSA Authorization PAR.18.27.26." />
+  <meta name="theme-color" content="#163824" />
+
+  <!-- Fonts: Cormorant Garamond (Serif), Plus Jakarta Sans (Body), Cairo (Arabic RTL) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Fixed Transparent Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#about" class="brand" aria-label="Coopérative Forestière AND2 Home">
+        <span class="brand-seal" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38">
+            <circle cx="20" cy="20" r="18.5" fill="#163824" stroke="#C5A059" stroke-width="1.6"/>
+            <path d="M20 9 C20 9 27 18.5 27 23.2 C27 27.1 23.9 30.2 20 30.2 C16.1 30.2 13 27.1 13 23.2 C13 18.5 20 9 20 9 Z" fill="#C5A059"/>
+            <path d="M17.5 21.5 C16.7 23.6 16.9 25.8 18.6 27.1" fill="none" stroke="#FAF7F0" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong data-i18n="brandName">AND2</strong>
+          <small data-i18n="brandSub">Coopérative Forestière</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about" class="is-active" data-i18n="navAbout">About</a>
+        <a href="#ingredients" data-i18n="navIngredients">Ingredients</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn lang-btn-ar is-active" data-lang="ar" aria-pressed="true">العربية</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fixed 3D Bottle Canvas (Always visible while scrolling, transparent background) -->
+  <div class="canvas-layer" aria-hidden="true">
+    <canvas id="bottle-canvas"></canvas>
+  </div>
+
+  <!-- Main Scroll-Driven Experience -->
+  <main id="scroll-track">
+
+    <!-- ===================================================================
+         SECTION 1: ABOUT US (Bottle shows FRONT label on opposite side)
+         =================================================================== -->
+    <section class="story-section section-about" id="about" aria-labelledby="about-heading">
+      <div class="section-grid">
+        <div class="content-col reveal-block">
+          <span class="kicker" data-i18n="aboutKicker">Women’s Forest Cooperative • Atlas Mountains</span>
+
+          <h1 class="display-title" id="about-heading" data-i18n="aboutTitle">
+            Coopérative Forestière AND2
+          </h1>
+          <p class="subtitle" data-i18n="aboutSubtitle">For medicinal herbs and aromatics</p>
+
+          <p class="lead-text" data-i18n="aboutLead">
+            A women-led cooperative dedicated to the sustainable harvesting and valorization of aromatic and medicinal plants (PAA) in the heart of Morocco.
+          </p>
+
+          <dl class="facts-grid">
+            <div class="fact-item">
+              <dt data-i18n="aboutOriginLabel">Origin</dt>
+              <dd data-i18n="aboutOriginValue">Ksar Aned, C.R Zaouiat Sidi Hamza, Morocco</dd>
+            </div>
+            <div class="fact-item">
+              <dt data-i18n="aboutPurityLabel">Purity Guarantee</dt>
+              <dd data-i18n="aboutPurityValue">100% Natural Product — Steam Distilled</dd>
+            </div>
+            <div class="fact-item fact-item-accent">
+              <dt data-i18n="aboutOnsaLabel">Sanitary Authorization</dt>
+              <dd data-i18n="aboutOnsaValue">ONSA PAR.18.27.26</dd>
+            </div>
+          </dl>
+
+          <div class="hero-footer-row">
+            <a href="#ingredients" class="btn btn-primary" data-i18n="aboutCta">Explore Ingredients</a>
+            <span class="scroll-cue">
+              <span class="scroll-dot" aria-hidden="true"></span>
+              <span data-i18n="scrollHint">Scroll to explore the bottle</span>
+            </span>
+          </div>
+        </div>
+        <!-- Spacer column reserving open stage for the 3D bottle -->
+        <div class="bottle-spacer" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 2: INGREDIENTS (Bottle rotates ~180° & glides to opposite side)
+         =================================================================== -->
+    <section class="story-section section-ingredients" id="ingredients" aria-labelledby="ingredients-heading">
+      <div class="section-grid section-grid-flip">
+        <!-- Spacer column reserving stage on the opposite side for the 3D bottle -->
+        <div class="bottle-spacer" aria-hidden="true"></div>
+
+        <div class="content-col reveal-block">
+          <span class="kicker" data-i18n="ingKicker">Single Botanical Essence • Zero Additives</span>
+
+          <h2 class="section-title" id="ingredients-heading" data-i18n="ingTitle">
+            100% Pure Rosemary Essential Oil
+          </h2>
+          <p class="latin-subtitle" data-i18n="ingLatin">Rosmarinus officinalis • 15 ml Amber Glass</p>
+
+          <p class="lead-text" data-i18n="ingLead">
+            Extracted exclusively from wild-harvested Atlas rosemary stems through traditional low-pressure steam distillation. Zero solvents, zero carrier dilution, zero synthetic fragrances.
+          </p>
+
+          <div class="pill-row">
+            <span class="meta-pill" data-i18n="ingBadge1">100% Rosmarinus officinalis</span>
+            <span class="meta-pill" data-i18n="ingBadge2">No Additives or Preservatives</span>
+            <span class="meta-pill" data-i18n="ingBadge3">UV-Shielded 15ml Dropper</span>
+          </div>
+
+          <ul class="benefits-list">
+            <li class="benefit-card">
+              <span class="benefit-num" aria-hidden="true">01</span>
+              <div>
+                <h3 data-i18n="ingB1Title">Hair &amp; Scalp Vitality</h3>
+                <p data-i18n="ingB1Desc">
+                  Dilute 3–5 drops in a carrier oil (such as argan or jojoba) to invigorate the scalp and support fuller, healthier-looking hair. [Edit benefit copy]
+                </p>
+              </div>
+            </li>
+            <li class="benefit-card">
+              <span class="benefit-num" aria-hidden="true">02</span>
+              <div>
+                <h3 data-i18n="ingB2Title">Clarifying Aromatherapy</h3>
+                <p data-i18n="ingB2Desc">
+                  Diffuse 4–6 drops to clear the mind, sharpen mental focus, and bring the crisp herbal breeze of Moroccan mountain forests indoors. [Edit benefit copy]
+                </p>
+              </div>
+            </li>
+            <li class="benefit-card">
+              <span class="benefit-num" aria-hidden="true">03</span>
+              <div>
+                <h3 data-i18n="ingB3Title">Natural Skin Toning</h3>
+                <p data-i18n="ingB3Desc">
+                  Add 1–2 drops to your botanical moisturizer or mist to help purify, balance, and refresh tired skin naturally. [Edit benefit copy]
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3: CONTACT / ORDER (Bottle finishes rotation + slight zoom in)
+         =================================================================== -->
+    <section class="story-section section-contact" id="contact" aria-labelledby="contact-heading">
+      <div class="section-grid">
+        <div class="content-col reveal-block">
+          <span class="kicker" data-i18n="contactKicker">Direct From Our Cooperative</span>
+
+          <h2 class="section-title" id="contact-heading" data-i18n="contactTitle">
+            Bring Pure Atlas Rosemary Home
+          </h2>
+
+          <p class="lead-text" data-i18n="contactLead">
+            Every bottle directly supports women artisans in Ksar Aned and Zaouiat Sidi Hamza. Order retail bottles or inquire for wholesale cooperative partnerships.
+          </p>
+
+          <div class="order-panel">
+            <div class="order-top">
+              <div>
+                <span class="order-label" data-i18n="orderPriceLabel">15 ml Pure Essential Oil</span>
+                <strong class="order-price" id="order-price-total" data-i18n="orderPrice">120 MAD</strong>
+              </div>
+
+              <div class="qty-box" aria-label="Quantity selector">
+                <span class="qty-label" data-i18n="orderQtyLabel">Quantity</span>
+                <div class="qty-controls">
+                  <button type="button" id="qty-dec" aria-label="Decrease quantity">−</button>
+                  <span id="order-qty-value">1</span>
+                  <button type="button" id="qty-inc" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="order-actions">
+              <a
+                href="#"
+                id="whatsapp-order-btn"
+                class="btn btn-primary btn-block"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="orderBtnPrimary"
+              >
+                Order via WhatsApp
+              </a>
+              <button
+                type="button"
+                id="toggle-inquiry-btn"
+                class="btn btn-outline btn-block"
+                data-i18n="orderBtnSecondary"
+              >
+                Send Direct Inquiry
+              </button>
+            </div>
+
+            <form class="inquiry-form" id="inquiry-form" hidden novalidate>
+              <input
+                type="text"
+                id="input-name"
+                autocomplete="name"
+                data-i18n-placeholder="formNamePlaceholder"
+                placeholder="Your full name"
+                required
+              />
+              <input
+                type="tel"
+                id="input-phone"
+                autocomplete="tel"
+                data-i18n-placeholder="formPhonePlaceholder"
+                placeholder="Phone or WhatsApp (+212...)"
+                required
+              />
+              <input
+                type="text"
+                id="input-city"
+                autocomplete="street-address"
+                data-i18n-placeholder="formCityPlaceholder"
+                placeholder="City / Delivery address"
+                required
+              />
+              <button type="submit" class="btn btn-amber btn-block" data-i18n="formSubmit">
+                Confirm Order Request
+              </button>
+              <p class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden></p>
+            </form>
+
+            <p class="order-note" data-i18n="orderNote">
+              Cash on delivery across Morocco • ONSA Authorized PAR.18.27.26
+            </p>
+          </div>
+        </div>
+
+        <div class="bottle-spacer" aria-hidden="true"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Earthy Deep Forest Green Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <strong data-i18n="aboutTitle">التعاونية الغابوية النسوية أند 2</strong>
+        <p data-i18n="footerCopy">Coopérative Forestière Féminine AND2 — Ksar Aned, C.R Zaouiat Sidi Hamza, Morocco.</p>
+      </div>
+      <div class="footer-right">
+        <span class="footer-badge" data-i18n="footerOnsa">100% Natural Product • ONSA Authorization PAR.18.27.26</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
