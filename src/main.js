@@ -106,40 +106,37 @@ function buildBottleScrollTimeline() {
   const laneA = isMobile ? 0 : desktopOffsetX * opp;       // opposite start-column sections
   const laneB = isMobile ? 0 : -desktopOffsetX * opp;      // opposite flipped-column sections
 
-  const yBase = isMobile ? 1.04 : 0.04;
-  const baseScale = isMobile ? 0.56 : 1.02;
-  const zoomScale = isMobile ? 0.64 : 1.16;
+  // On mobile: Hero bottle sits framed cleanly inside the top 43vh hero window (y ≈ +0.76),
+  // then smoothly settles to exact viewport center (y ≈ 0.04) so it appears dead-center inside
+  // each open transparent 48vh Bottle Window between solid cream content sheets!
+  const yHero = isMobile ? 0.76 : 0.04;
+  const yMid  = isMobile ? 0.04 : 0.00;
+  const heroScale = isMobile ? 0.58 : 1.02;
+  const baseScale = isMobile ? 0.64 : 1.02;
+  const zoomScale = isMobile ? 0.72 : 1.16;
 
-  const tiltA = prefersReducedMotion ? 0 : -0.055 * opp;
-  const tiltB = prefersReducedMotion ? 0 :  0.065 * opp;
+  const tiltA = prefersReducedMotion ? 0 : (isMobile ? -0.035 : -0.055 * opp);
+  const tiltB = prefersReducedMotion ? 0 : (isMobile ?  0.040 :  0.065 * opp);
 
-  // Define each section's exact desired bottle pose (strictly opposite its content column!)
-  //   about       -> laneA, Front AND2 emblem (0°)
-  //   reassurance -> laneA, gentle turn (-28°) keeping calm transition out of hero
-  //   benefits    -> laneB, Side/Back rosemary + زيت أزير (-155°)
-  //   quality     -> laneA, Side 100% Natural + ONSA PAR.18.27.26 (-270°)
-  //   usage       -> laneB, Sleek dropper + Back angle (-330° -> -1.85π)
-  //   story       -> laneA, Full 360° back to Front AND2 Coopérative emblem (-2π)
-  //   reviews     -> laneB, Luxury 3/4 rosemary side (-2.42π)
-  //   order       -> laneA, Hero Front AND2 emblem (-2.00π -> -4π? Smoothly turns to -3.96π) + ZOOM IN
-  //   faq         -> laneB, Calm resting angle (-4.25π)
   const rotScale = prefersReducedMotion ? 0.45 : 1;
   const waypoints = [
-    { id: 'about',       x: laneA,        y: yBase,        rotY:  0,                         rotZ: tiltA,        scale: baseScale },
-    { id: 'reassurance', x: laneA,        y: yBase - 0.02, rotY: -0.18 * Math.PI * rotScale, rotZ: tiltA * 0.7,  scale: baseScale },
-    { id: 'benefits',    x: laneB,        y: yBase - 0.03, rotY: -0.92 * Math.PI * rotScale, rotZ: tiltB,        scale: baseScale * 1.04 },
-    { id: 'quality',     x: laneA,        y: yBase + 0.01, rotY: -1.50 * Math.PI * rotScale, rotZ: tiltA,        scale: baseScale * 1.04 },
-    { id: 'usage',       x: laneB,        y: yBase - 0.04, rotY: -1.78 * Math.PI * rotScale, rotZ: tiltB * 1.15, scale: baseScale * 1.05 },
-    { id: 'story',       x: laneA,        y: yBase,        rotY: -2.00 * Math.PI * rotScale, rotZ: tiltA,        scale: baseScale * 1.04 },
-    { id: 'reviews',     x: laneB,        y: yBase - 0.02, rotY: -2.92 * Math.PI * rotScale, rotZ: tiltB,        scale: baseScale * 1.02 },
-    { id: 'order',       x: laneA * 0.94, y: yBase - 0.04, rotY: -3.96 * Math.PI * rotScale, rotZ: tiltA * 0.65, scale: zoomScale },
-    { id: 'faq',         x: laneB,        y: yBase - 0.02, rotY: -4.42 * Math.PI * rotScale, rotZ: tiltB * 0.6,  scale: baseScale * 0.96 }
+    { id: 'about',       x: laneA,        y: yHero,        rotY:  0,                         rotZ: tiltA,        scale: heroScale },
+    { id: 'reassurance', x: laneA,        y: yMid + 0.16,  rotY: -0.18 * Math.PI * rotScale, rotZ: tiltA * 0.7,  scale: baseScale },
+    { id: 'benefits',    x: laneB,        y: yMid,         rotY: -0.92 * Math.PI * rotScale, rotZ: tiltB,        scale: baseScale * 1.02 },
+    { id: 'quality',     x: laneA,        y: yMid,         rotY: -1.50 * Math.PI * rotScale, rotZ: tiltA,        scale: baseScale * 1.02 },
+    { id: 'usage',       x: laneB,        y: yMid,         rotY: -1.78 * Math.PI * rotScale, rotZ: tiltB * 1.1,  scale: baseScale * 1.03 },
+    { id: 'story',       x: laneA,        y: yMid,         rotY: -2.00 * Math.PI * rotScale, rotZ: tiltA,        scale: baseScale * 1.02 },
+    { id: 'reviews',     x: laneB,        y: yMid,         rotY: -2.92 * Math.PI * rotScale, rotZ: tiltB,        scale: baseScale },
+    { id: 'order',       x: laneA * 0.94, y: yMid,         rotY: -3.96 * Math.PI * rotScale, rotZ: tiltA * 0.6,  scale: zoomScale },
+    { id: 'faq',         x: laneB,        y: yMid,         rotY: -4.42 * Math.PI * rotScale, rotZ: tiltB * 0.5,  scale: baseScale * 0.96 }
   ];
 
-  // Measure each section's exact scroll progress (0..1) relative to #scroll-track so
-  // the bottle ALWAYS arrives cleanly inside each section's open .bottle-spacer lane!
+  // Measure each section's exact scroll progress (0..1) relative to #scroll-track:
+  // - Desktop: center of the section so bottle glides cleanly into each opposite .bottle-spacer lane
+  // - Mobile:  center of the section's open .bottle-spacer window so the bottle hits its exact
+  //            rotation & scale right when that transparent window is centered on screen!
   const vh = window.innerHeight;
-  const trackTop = mainTrack.offsetTop;
+  const trackRectTop = mainTrack.getBoundingClientRect().top + window.scrollY;
   const maxScroll = Math.max(1, mainTrack.offsetHeight - vh);
 
   const measured = waypoints
@@ -147,7 +144,12 @@ function buildBottleScrollTimeline() {
       const el = document.getElementById(wp.id);
       if (!el) return null;
       if (idx === 0) return { ...wp, p: 0 };
-      const centerScrollY = (el.offsetTop - trackTop) + el.offsetHeight * 0.5 - vh * 0.5;
+
+      const spacer = isMobile ? el.querySelector('.bottle-spacer') : null;
+      const targetEl = spacer && spacer.offsetHeight > 0 ? spacer : el;
+      const rect = targetEl.getBoundingClientRect();
+      const absTop = rect.top + window.scrollY;
+      const centerScrollY = (absTop - trackRectTop) + rect.height * 0.5 - vh * 0.5;
       const p = Math.max(0.02, Math.min(1, centerScrollY / maxScroll));
       return { ...wp, p };
     })

@@ -245,12 +245,9 @@ html[dir="rtl"] .brand-copy small {
 /* ==========================================================================
    FIXED 3D BOTTLE CANVAS LAYER
    Desktop: sits openly in the alternating opposite column (never covered!)
-   Mobile:  sits above a soft top studio gradient backdrop so cards scroll underneath
+   Mobile:  sits behind full-bleed cream content sheets (z-index: 10) and is
+            revealed cleanly inside dedicated transparent bottle windows!
    ========================================================================== */
-.mobile-stage-backdrop {
-  display: none;
-}
-
 .canvas-layer {
   position: fixed;
   inset: 0;
@@ -1144,7 +1141,10 @@ html[dir="rtl"] .order-price {
 
 /* ==========================================================================
    RESPONSIVE MOBILE LAYOUT
-   Bottle stays centered and smaller in upper stage; text cards scroll below
+   Alternating editorial rhythm:
+     Bottle Window -> Full-bleed Cream Content Sheet -> Bottle Window -> Content...
+   The 3D bottle stays BEHIND content sheets (z-index: 10) so it NEVER covers text,
+   and shines cleanly through dedicated transparent bottle showcase windows!
    ========================================================================== */
 @media (max-width: 900px) {
   :root {
@@ -1158,6 +1158,13 @@ html[dir="rtl"] .order-price {
 
   .announcement-text {
     font-size: 0.72rem;
+  }
+
+  .site-header {
+    background: rgba(247, 243, 234, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: var(--border);
   }
 
   .hero-price-pill {
@@ -1178,67 +1185,101 @@ html[dir="rtl"] .order-price {
     display: none;
   }
 
-  /* Mobile fixed top studio stage: bottle stays unobstructed at top while cards glide beneath */
-  .mobile-stage-backdrop {
-    display: block;
-    position: fixed;
-    top: 0;
-    inset-inline: 0;
-    height: 41vh;
-    z-index: 24;
-    pointer-events: none;
-    background: linear-gradient(
-      to bottom,
-      rgba(247, 243, 234, 0.98) 0%,
-      rgba(247, 243, 234, 0.94) 68%,
-      rgba(247, 243, 234, 0.52) 86%,
-      rgba(247, 243, 234, 0) 100%
-    );
+  /* Bottle sits BEHIND full-bleed cream content sheets, revealed only in open windows */
+  .canvas-layer {
+    z-index: 10;
   }
 
-  .canvas-layer {
-    z-index: 28;
+  #scroll-track {
+    z-index: 20;
   }
 
   .story-section {
     min-height: auto;
-    padding: 28px 16px 36px;
-    align-items: flex-end;
+    padding: 0;
+    display: block;
   }
 
   .section-about {
-    min-height: 100vh;
-    padding-top: 41vh;
+    padding-top: calc(var(--header-h) + var(--bar-h));
   }
 
   .section-reassurance {
-    padding: 16px 16px 28px;
+    padding: 0;
+  }
+
+  .section-grid,
+  .section-grid-flip {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Dedicated transparent Bottle Showcase Windows placed ABOVE each section's content */
+  .bottle-spacer {
+    display: block;
+    order: -1;
+    width: 100%;
+    height: 48vh;
+    min-height: 310px;
+    max-height: 430px;
+    background: transparent;
+    pointer-events: none;
+    position: relative;
+  }
+
+  /* Soft studio halo hint inside each open bottle window */
+  .bottle-spacer::after {
+    content: "";
+    position: absolute;
+    inset: 16px 20px;
+    border-radius: 26px;
+    border: 1px solid rgba(197, 160, 89, 0.22);
+    pointer-events: none;
+  }
+
+  .section-about .bottle-spacer {
+    height: 43vh;
+    min-height: 290px;
+    max-height: 390px;
+  }
+
+  /* Keep Hero -> Trust bar and Order -> FAQ seamless without extra redundant empty gaps */
+  .section-reassurance .bottle-spacer,
+  .section-faq .bottle-spacer {
+    display: none;
+  }
+
+  /* Full-bleed solid cream content sheets cleanly mask the bottle while reading */
+  .content-col {
+    position: relative;
+    z-index: 22;
+    width: 100%;
+    max-width: 100%;
+    padding: 32px 18px 40px;
+    border-radius: 0;
+    background: var(--cream);
+    border-top: 1px solid var(--border-gold);
+    border-bottom: 1px solid var(--border);
+    box-shadow:
+      0 -12px 32px -18px rgba(22, 56, 36, 0.16),
+      0 12px 32px -18px rgba(22, 56, 36, 0.14);
+  }
+
+  .section-reassurance .content-col {
+    padding-top: 8px;
+    padding-bottom: 34px;
+    border-top: none;
+    box-shadow: 0 12px 32px -18px rgba(22, 56, 36, 0.14);
+  }
+
+  .section-faq .content-col {
+    border-bottom: none;
   }
 
   .trust-grid,
   .quality-grid {
     grid-template-columns: 1fr;
-  }
-
-  .section-grid,
-  .section-grid-flip {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .bottle-spacer {
-    display: none;
-  }
-
-  .content-col {
-    max-width: 100%;
-    padding: 24px 20px;
-    border-radius: 24px;
-    background: rgba(247, 243, 234, 0.86);
-    border: 1px solid var(--border-gold);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 18px 42px -20px rgba(22, 56, 36, 0.24);
   }
 
   .order-actions {
