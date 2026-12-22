@@ -21,7 +21,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Replace with Coopérative AND2's live WhatsApp Business phone number
 const WHATSAPP_NUMBER = '212600000000';
-const UNIT_PRICE_MAD = 120;
+const UNIT_PRICE_DH = 149;
 
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 const prefersReducedMotion = reducedMotionQuery.matches;
@@ -93,64 +93,115 @@ function buildBottleScrollTimeline() {
     bottleTimeline = null;
   }
 
+  const mainTrack = document.getElementById('scroll-track');
+  if (!mainTrack) return;
+
   const isMobile = window.innerWidth <= 900;
   const isRtl = document.documentElement.dir === 'rtl';
-  const sideSign = isRtl ? -1 : 1; // LTR starts bottle on +X (right); RTL starts on -X (left)
+  // LTR: text starts left, so bottle's "opposite" start lane is +X (right).
+  // RTL: text starts right, so bottle's "opposite" start lane is -X (left).
+  const opp = isRtl ? -1 : 1;
 
-  // Responsive horizontal & vertical placement
-  const desktopOffsetX = Math.min(1.62, Math.max(1.18, window.innerWidth / 880));
-  const xSec1 = isMobile ? 0 : desktopOffsetX * sideSign;
-  const xSec2 = isMobile ? 0 : -desktopOffsetX * sideSign;
-  const xSec3 = isMobile ? 0 : desktopOffsetX * 0.92 * sideSign;
+  const desktopOffsetX = Math.min(1.66, Math.max(1.22, window.innerWidth / 860));
+  const laneA = isMobile ? 0 : desktopOffsetX * opp;       // opposite start-column sections
+  const laneB = isMobile ? 0 : -desktopOffsetX * opp;      // opposite flipped-column sections
 
-  const yBase = isMobile ? 0.88 : 0.04;
-  const baseScale = isMobile ? 0.68 : 1.02;
-  const zoomScale = isMobile ? 0.78 : 1.17;
+  const yBase = isMobile ? 1.04 : 0.04;
+  const baseScale = isMobile ? 0.56 : 1.02;
+  const zoomScale = isMobile ? 0.64 : 1.16;
 
-  // Rotation angles (radians):
-  // 0 = Front (AND2 logo)
-  // -Math.PI * 0.85 (~-153°) showcases the Side (100% Natural + Rosemary + ONSA) turning seamlessly into the Back (زيت أزير / Rosemary oil)
-  // -Math.PI * 1.92 (~-346°) completes a full revolution with a refined 3/4 front finish
-  const rotSec1 = 0;
-  const rotSec2 = prefersReducedMotion ? -Math.PI * 0.65 : -Math.PI * 0.88;
-  const rotSec3 = prefersReducedMotion ? -Math.PI * 1.15 : -Math.PI * 1.94;
+  const tiltA = prefersReducedMotion ? 0 : -0.055 * opp;
+  const tiltB = prefersReducedMotion ? 0 :  0.065 * opp;
 
-  const tilt1 = prefersReducedMotion ? 0 : -0.05 * sideSign;
-  const tilt2 = prefersReducedMotion ? 0 : 0.075 * sideSign;
-  const tilt3 = prefersReducedMotion ? 0 : -0.035 * sideSign;
+  // Define each section's exact desired bottle pose (strictly opposite its content column!)
+  //   about       -> laneA, Front AND2 emblem (0°)
+  //   reassurance -> laneA, gentle turn (-28°) keeping calm transition out of hero
+  //   benefits    -> laneB, Side/Back rosemary + زيت أزير (-155°)
+  //   quality     -> laneA, Side 100% Natural + ONSA PAR.18.27.26 (-270°)
+  //   usage       -> laneB, Sleek dropper + Back angle (-330° -> -1.85π)
+  //   story       -> laneA, Full 360° back to Front AND2 Coopérative emblem (-2π)
+  //   reviews     -> laneB, Luxury 3/4 rosemary side (-2.42π)
+  //   order       -> laneA, Hero Front AND2 emblem (-2.00π -> -4π? Smoothly turns to -3.96π) + ZOOM IN
+  //   faq         -> laneB, Calm resting angle (-4.25π)
+  const rotScale = prefersReducedMotion ? 0.45 : 1;
+  const waypoints = [
+    { id: 'about',       x: laneA,        y: yBase,        rotY:  0,                         rotZ: tiltA,        scale: baseScale },
+    { id: 'reassurance', x: laneA,        y: yBase - 0.02, rotY: -0.18 * Math.PI * rotScale, rotZ: tiltA * 0.7,  scale: baseScale },
+    { id: 'benefits',    x: laneB,        y: yBase - 0.03, rotY: -0.92 * Math.PI * rotScale, rotZ: tiltB,        scale: baseScale * 1.04 },
+    { id: 'quality',     x: laneA,        y: yBase + 0.01, rotY: -1.50 * Math.PI * rotScale, rotZ: tiltA,        scale: baseScale * 1.04 },
+    { id: 'usage',       x: laneB,        y: yBase - 0.04, rotY: -1.78 * Math.PI * rotScale, rotZ: tiltB * 1.15, scale: baseScale * 1.05 },
+    { id: 'story',       x: laneA,        y: yBase,        rotY: -2.00 * Math.PI * rotScale, rotZ: tiltA,        scale: baseScale * 1.04 },
+    { id: 'reviews',     x: laneB,        y: yBase - 0.02, rotY: -2.92 * Math.PI * rotScale, rotZ: tiltB,        scale: baseScale * 1.02 },
+    { id: 'order',       x: laneA * 0.94, y: yBase - 0.04, rotY: -3.96 * Math.PI * rotScale, rotZ: tiltA * 0.65, scale: zoomScale },
+    { id: 'faq',         x: laneB,        y: yBase - 0.02, rotY: -4.42 * Math.PI * rotScale, rotZ: tiltB * 0.6,  scale: baseScale * 0.96 }
+  ];
 
-  // Set initial resting pose (Section 1 — About Us)
-  gsap.set(bottleGroup.position, { x: xSec1, y: yBase, z: 0 });
-  gsap.set(bottleGroup.rotation, { x: 0, y: rotSec1, z: tilt1 });
-  gsap.set(bottleGroup.scale, { x: baseScale, y: baseScale, z: baseScale });
+  // Measure each section's exact scroll progress (0..1) relative to #scroll-track so
+  // the bottle ALWAYS arrives cleanly inside each section's open .bottle-spacer lane!
+  const vh = window.innerHeight;
+  const trackTop = mainTrack.offsetTop;
+  const maxScroll = Math.max(1, mainTrack.offsetHeight - vh);
 
-  const mainTrack = document.getElementById('scroll-track');
+  const measured = waypoints
+    .map((wp, idx) => {
+      const el = document.getElementById(wp.id);
+      if (!el) return null;
+      if (idx === 0) return { ...wp, p: 0 };
+      const centerScrollY = (el.offsetTop - trackTop) + el.offsetHeight * 0.5 - vh * 0.5;
+      const p = Math.max(0.02, Math.min(1, centerScrollY / maxScroll));
+      return { ...wp, p };
+    })
+    .filter(Boolean);
 
-  // ONE master scrubbed timeline across the whole page
+  if (measured.length < 2) return;
+
+  // Guarantee strictly increasing progress timestamps
+  for (let i = 1; i < measured.length; i++) {
+    if (measured[i].p <= measured[i - 1].p + 0.015) {
+      measured[i].p = Math.min(1, measured[i - 1].p + 0.015);
+    }
+  }
+  measured[measured.length - 1].p = 1;
+
+  // Set exact Hero resting pose
+  const first = measured[0];
+  gsap.set(bottleGroup.position, { x: first.x, y: first.y, z: 0 });
+  gsap.set(bottleGroup.rotation, { x: 0, y: first.rotY, z: first.rotZ });
+  gsap.set(bottleGroup.scale, { x: first.scale, y: first.scale, z: first.scale });
+
+  // ONE unified scrubbed GSAP timeline (total duration = 1.0 -> exact 1:1 scroll progress map!)
   bottleTimeline = gsap.timeline({
-    defaults: { ease: 'power2.inOut', duration: 1 },
     scrollTrigger: {
       trigger: mainTrack,
       start: 'top top',
       end: 'bottom bottom',
-      scrub: prefersReducedMotion ? 0.35 : 1,
+      scrub: prefersReducedMotion ? 0.35 : 0.9,
       invalidateOnRefresh: true
     }
   });
 
-  // Phase 1 -> 2 (About Us -> Ingredients):
-  // Rotate smoothly (~160°-180° showing Side ONSA/rosemary & Back Arabic label) and slide to opposite side
-  bottleTimeline
-    .to(bottleGroup.rotation, { y: rotSec2, z: tilt2 }, 0)
-    .to(bottleGroup.position, { x: xSec2, y: isMobile ? 0.84 : -0.02 }, 0)
-    .to(bottleGroup.scale, { x: baseScale * 1.04, y: baseScale * 1.04, z: baseScale * 1.04 }, 0);
+  // Add smooth segment tweens between exact measured section centers
+  for (let i = 1; i < measured.length; i++) {
+    const prev = measured[i - 1];
+    const curr = measured[i];
+    const segDur = Math.max(0.01, curr.p - prev.p);
 
-  // Phase 2 -> 3 (Ingredients -> Contact / Order):
-  // Finish rotation toward 360°, glide back opposite the Order panel, and gently zoom in
-  bottleTimeline
-    .to(bottleGroup.rotation, { y: rotSec3, z: tilt3 }, 1)
-    .to(bottleGroup.position, { x: xSec3, y: isMobile ? 0.78 : -0.04 }, 1)
-    .to(bottleGroup.scale, { x: zoomScale, y: zoomScale, z: zoomScale }, 1);
+    bottleTimeline.to(
+      bottleGroup.position,
+      { x: curr.x, y: curr.y, duration: segDur, ease: 'power2.inOut' },
+      prev.p
+    );
+    bottleTimeline.to(
+      bottleGroup.rotation,
+      { y: curr.rotY, z: curr.rotZ, duration: segDur, ease: 'power2.inOut' },
+      prev.p
+    );
+    bottleTimeline.to(
+      bottleGroup.scale,
+      { x: curr.scale, y: curr.scale, z: curr.scale, duration: segDur, ease: 'power2.inOut' },
+      prev.p
+    );
+  }
 }
 
 /* ============================================================================
@@ -183,24 +234,30 @@ function initTextAnimations() {
     );
   });
 
-  // Highlight active navigation link per section
-  const sections = ['about', 'ingredients', 'contact'];
+  // Highlight active navigation link per section group
+  const navTargets = [
+    { ids: ['about', 'reassurance'], href: '#about' },
+    { ids: ['benefits', 'quality', 'usage', 'story'], href: '#benefits' },
+    { ids: ['reviews', 'order', 'faq'], href: '#order' }
+  ];
   const navLinks = document.querySelectorAll('.nav-links a');
 
-  sections.forEach((id) => {
-    const secEl = document.getElementById(id);
-    if (!secEl) return;
+  navTargets.forEach(({ ids, href }) => {
+    ids.forEach((id) => {
+      const secEl = document.getElementById(id);
+      if (!secEl) return;
 
-    ScrollTrigger.create({
-      trigger: secEl,
-      start: 'top 55%',
-      end: 'bottom 55%',
-      onToggle: ({ isActive }) => {
-        if (!isActive) return;
-        navLinks.forEach((link) => {
-          link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
-        });
-      }
+      ScrollTrigger.create({
+        trigger: secEl,
+        start: 'top 55%',
+        end: 'bottom 55%',
+        onToggle: ({ isActive }) => {
+          if (!isActive) return;
+          navLinks.forEach((link) => {
+            link.classList.toggle('is-active', link.getAttribute('href') === href);
+          });
+        }
+      });
     });
   });
 
@@ -268,12 +325,13 @@ const inquiryForm = document.getElementById('inquiry-form');
 const formFeedback = document.getElementById('form-feedback');
 
 function updateOrderSummary() {
-  const total = orderQty * UNIT_PRICE_MAD;
+  const total = orderQty * UNIT_PRICE_DH;
+  const totalMl = orderQty * 15;
   if (qtyDisplay) qtyDisplay.textContent = String(orderQty);
 
   if (priceDisplay) {
     priceDisplay.textContent =
-      currentLang === 'ar' ? `${total} درهم` : `${total} MAD`;
+      currentLang === 'ar' ? `${total} درهم - ${totalMl} مل` : `${total} DH — ${totalMl} ml`;
   }
 
   if (whatsappBtn) {
@@ -282,8 +340,8 @@ function updateOrderSummary() {
     const lines = [
       'Salam / Hello Coopérative Forestière AND2,',
       'I would like to order 100% Pure Rosemary Essential Oil (15ml, ONSA PAR.18.27.26):',
-      `- Quantity: ${orderQty}`,
-      `- Estimated Total: ${total} MAD`
+      `- Quantity: ${orderQty} (${totalMl} ml)`,
+      `- Total (Delivery Included): ${total} DH`
     ];
     if (name) lines.push(`- Name: ${name}`);
     if (city) lines.push(`- City: ${city}`);
@@ -341,10 +399,28 @@ inquiryForm?.addEventListener('submit', (e) => {
 });
 
 /* ============================================================================
-   7. BOOTSTRAP & RESPONSIVE RESIZE DEBOUNCE
+   7. BOOTSTRAP, FAQ RESIZE SYNC & RESPONSIVE RESIZE DEBOUNCE
    ============================================================================ */
 initTextAnimations();
 applyLanguage('ar');
+
+// Re-sync exact section offsets if user opens/closes any FAQ accordion item
+document.querySelectorAll('.faq-item').forEach((item) => {
+  item.addEventListener('toggle', () => {
+    requestAnimationFrame(() => {
+      buildBottleScrollTimeline();
+      ScrollTrigger.refresh();
+    });
+  });
+});
+
+// Re-sync once Google Fonts finish loading (exact heading heights)
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => {
+    buildBottleScrollTimeline();
+    ScrollTrigger.refresh();
+  });
+}
 
 let resizeTimer = 0;
 window.addEventListener(

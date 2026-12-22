@@ -32,6 +32,7 @@
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-ar: 'Cairo', 'Tajawal', sans-serif;
 
+  --bar-h: 34px;
   --header-h: 76px;
   --container-max: 1280px;
 }
@@ -94,29 +95,47 @@ button, input {
 }
 
 /* ==========================================================================
-   FIXED TRANSPARENT HEADER
+   FIXED HEADER: TOP ANNOUNCEMENT BAR + TRANSPARENT NAVBAR
    ========================================================================== */
 .site-header {
   position: fixed;
   top: 0;
   inset-inline: 0;
   z-index: 40;
-  height: var(--header-h);
   background: transparent;
   border-bottom: 1px solid transparent;
   transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
 }
 
 .site-header.is-scrolled {
-  background: rgba(247, 243, 234, 0.82);
+  background: rgba(247, 243, 234, 0.86);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom-color: var(--border);
 }
 
+.announcement-bar {
+  min-height: var(--bar-h);
+  padding: 6px 16px;
+  background: var(--forest);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.announcement-text {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cream-strong);
+  text-align: center;
+  line-height: 1.4;
+}
+
 .header-inner {
   max-width: var(--container-max);
-  height: 100%;
+  height: var(--header-h);
   margin: 0 auto;
   padding: 0 28px;
   display: flex;
@@ -225,11 +244,17 @@ html[dir="rtl"] .brand-copy small {
 
 /* ==========================================================================
    FIXED 3D BOTTLE CANVAS LAYER
+   Desktop: sits openly in the alternating opposite column (never covered!)
+   Mobile:  sits above a soft top studio gradient backdrop so cards scroll underneath
    ========================================================================== */
+.mobile-stage-backdrop {
+  display: none;
+}
+
 .canvas-layer {
   position: fixed;
   inset: 0;
-  z-index: 10;
+  z-index: 15;
   pointer-events: none;
 }
 
@@ -248,10 +273,342 @@ html[dir="rtl"] .brand-copy small {
 }
 
 .story-section {
-  min-height: 100vh;
-  padding: calc(var(--header-h) + 52px) 28px 84px;
+  min-height: 92vh;
+  padding: calc(var(--header-h) + var(--bar-h) + 32px) 28px 68px;
   display: flex;
   align-items: center;
+  scroll-margin-top: calc(var(--header-h) + var(--bar-h));
+}
+
+.section-reassurance {
+  min-height: auto;
+  padding: 20px 28px 56px;
+}
+
+.bottle-spacer-sm {
+  min-height: 240px;
+}
+
+/* 1. Réassurance Trust Cards (2x2 balanced grid opposite the bottle) */
+.trust-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.trust-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--cream-card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 26px -20px rgba(22, 56, 36, 0.24);
+}
+
+.trust-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: rgba(22, 56, 36, 0.08);
+  color: var(--forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trust-card strong {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1.3;
+}
+
+.trust-card span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* 3. Preuves de qualité 2x2 Grid */
+.quality-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quality-card {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--cream-card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px -22px rgba(22, 56, 36, 0.22);
+}
+
+.quality-card-highlight {
+  border-color: var(--border-gold);
+  background: linear-gradient(135deg, rgba(255, 253, 248, 0.94), rgba(244, 236, 217, 0.88));
+}
+
+.quality-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: rgba(154, 78, 28, 0.09);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.quality-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.quality-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+/* 4. Mode d'utilisation Steps */
+.steps-list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--cream-card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px -22px rgba(22, 56, 36, 0.22);
+}
+
+.step-badge {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-card h3 {
+  margin: 0 0 4px;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.usage-note {
+  margin: 0;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(154, 78, 28, 0.08);
+  border-inline-start: 3px solid var(--amber);
+  font-size: 0.84rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* 5. Histoire de la coopérative */
+.story-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pillar-item {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--cream-card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.pillar-item h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.pillar-item p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+/* 6. Avis authentiques (stacked crisp cards opposite the 3D bottle) */
+.reviews-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.review-card {
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--cream-card);
+  border: 1px solid var(--border-gold);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 14px 34px -22px rgba(22, 56, 36, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review-stars {
+  color: var(--gold);
+  font-size: 1.05rem;
+  letter-spacing: 2px;
+}
+
+.review-text {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.review-author strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--forest);
+}
+
+.review-author span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* 7. Offer Guarantees & Inline Form */
+.order-guarantees {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(22, 56, 36, 0.05);
+  border: 1px solid rgba(22, 56, 36, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.inquiry-form-open {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* 8. FAQ Accordion */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  border-radius: 16px;
+  background: var(--cream-card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow: hidden;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.faq-item[open] {
+  border-color: var(--gold);
+  box-shadow: 0 12px 28px -20px rgba(22, 56, 36, 0.22);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-plus {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(22, 56, 36, 0.08);
+  color: var(--forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.faq-item[open] .faq-plus {
+  transform: rotate(45deg);
+  background: var(--forest);
+  color: var(--gold);
+}
+
+.faq-answer {
+  margin: 0;
+  padding: 0 22px 20px;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
 }
 
 .section-grid {
@@ -389,6 +746,38 @@ html[dir="rtl"] .fact-item dt {
   font-size: 0.96rem;
   font-weight: 600;
   color: var(--forest);
+}
+
+/* Hero Price & Shipping Pill */
+.hero-price-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 253, 248, 0.94), rgba(244, 236, 217, 0.90));
+  border: 1.5px solid var(--border-gold);
+  box-shadow: 0 10px 24px -16px rgba(22, 56, 36, 0.28);
+}
+
+.hero-price-amount {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--forest);
+}
+
+.hero-price-divider {
+  color: var(--gold);
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.hero-price-shipping {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--amber);
 }
 
 .hero-footer-row {
@@ -533,7 +922,19 @@ html[dir="rtl"] .benefit-card h3 {
 
 html[dir="rtl"] .order-price {
   font-family: var(--font-ar);
-  font-size: 1.75rem;
+  font-size: 1.65rem;
+}
+
+.order-shipping-tag {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(22, 56, 36, 0.09);
+  border: 1px solid rgba(22, 56, 36, 0.16);
+  color: var(--forest);
+  font-size: 0.82rem;
+  font-weight: 700;
 }
 
 .qty-box {
@@ -702,7 +1103,7 @@ html[dir="rtl"] .order-price {
    ========================================================================== */
 .site-footer {
   position: relative;
-  z-index: 25;
+  z-index: 35;
   background: var(--forest);
   color: rgba(247, 243, 234, 0.86);
   border-top: 2px solid var(--gold);
@@ -747,7 +1148,26 @@ html[dir="rtl"] .order-price {
    ========================================================================== */
 @media (max-width: 900px) {
   :root {
-    --header-h: 64px;
+    --bar-h: 32px;
+    --header-h: 62px;
+  }
+
+  .announcement-bar {
+    padding: 5px 12px;
+  }
+
+  .announcement-text {
+    font-size: 0.72rem;
+  }
+
+  .hero-price-pill {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 16px;
+  }
+
+  .hero-footer-row .btn {
+    width: 100%;
   }
 
   .header-inner {
@@ -758,10 +1178,46 @@ html[dir="rtl"] .order-price {
     display: none;
   }
 
+  /* Mobile fixed top studio stage: bottle stays unobstructed at top while cards glide beneath */
+  .mobile-stage-backdrop {
+    display: block;
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    height: 41vh;
+    z-index: 24;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(247, 243, 234, 0.98) 0%,
+      rgba(247, 243, 234, 0.94) 68%,
+      rgba(247, 243, 234, 0.52) 86%,
+      rgba(247, 243, 234, 0) 100%
+    );
+  }
+
+  .canvas-layer {
+    z-index: 28;
+  }
+
   .story-section {
-    min-height: 100vh;
-    padding: 46vh 16px 64px;
+    min-height: auto;
+    padding: 28px 16px 36px;
     align-items: flex-end;
+  }
+
+  .section-about {
+    min-height: 100vh;
+    padding-top: 41vh;
+  }
+
+  .section-reassurance {
+    padding: 16px 16px 28px;
+  }
+
+  .trust-grid,
+  .quality-grid {
+    grid-template-columns: 1fr;
   }
 
   .section-grid,

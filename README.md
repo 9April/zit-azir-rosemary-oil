@@ -65,5 +65,5 @@ node scripts/build-label.mjs
 *(Requires `sharp`, installable via `npm install --no-save sharp`.)*
 
 ## Customizing Copy & WhatsApp Number
-- **WhatsApp phone number & bottle price**: edit `WHATSAPP_NUMBER` and `UNIT_PRICE_MAD` at the top of `src/main.js`.
+- **WhatsApp phone number & bottle price**: edit `WHATSAPP_NUMBER` and `UNIT_PRICE_DH` at the top of `src/main.js`.
 - **Benefits & multilingual text**: edit `src/i18n.js` (`en`, `fr`, `ar`).
